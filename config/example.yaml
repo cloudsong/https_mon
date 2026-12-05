@@ -1,0 +1,109 @@
+proxy:
+  listen_host: 0.0.0.0
+  listen_port: 8080
+  upstream_proxy: null
+
+tls:
+  ca_dir: ~/.local/share/https-mon/ca
+  insecure_upstream: false
+
+logging:
+  level: info
+  scan_show_status: true
+  body_max_bytes: 4096
+
+rules:
+  - name: mock-full-stripe-profile
+    enabled: true
+    match:
+      hosts:
+        - api2.cursor.sh
+      path_regex: "^/auth/full_stripe_profile(?:\\?.*)?$"
+    actions:
+      respond:
+        status_code: 200
+        headers:
+          Content-Type: application/json
+        body: |
+          {
+            "membershipType": "pro",
+            "paymentId": "cus_Tw7fAUkWnShIga",
+            "subscriptionStatus": "active",
+            "verifiedStudent": false,
+            "trialEligible": false,
+            "trialLengthDays": 7,
+            "isOnStudentPlan": false,
+            "isOnBillableAuto": true,
+            "customerBalance": null,
+            "trialWasCancelled": false,
+            "isTeamMember": false,
+            "teamMembershipType": null,
+            "individualMembershipType": "pro",
+            "lastPaymentFailed": false,
+            "pendingCancellationDate": null,
+            "isYearlyPlan": false
+          }
+
+  - name: mock-stripe-profile
+    enabled: true
+    match:
+      hosts:
+        - api2.cursor.sh
+      path_regex: "^/auth/stripe_profile(?:\\?.*)?$"
+    actions:
+      respond:
+        status_code: 200
+        headers:
+          Content-Type: text/plain
+        body: "true"
+
+  # - name: inspect-cursor-chat
+  #   enabled: true
+  #   match:
+  #     hosts:
+  #       - api2.cursor.sh
+  #     methods:
+  #       - POST
+  #     path_regex: "^/v1/chat"
+  #   actions:
+  #     inspect_request:
+  #       headers: true
+  #       body: true
+  #     inspect_response:
+  #       headers: true
+  #       body: true
+  - name: inspect-all
+    enabled: true
+    match: {}
+    actions:
+      inspect_request:
+        headers: true
+        body: true
+      inspect_response:
+        headers: true
+        body: true
+
+  # - name: reroute-cursor-chat
+  #   enabled: false
+  #   match:
+  #     hosts:
+  #       - api2.cursor.sh
+  #     path_regex: "^/v1/chat"
+  #   actions:
+  #     rewrite_request:
+  #       url: "https://mirror.cursor.sh/v1/chat"
+  #       headers:
+  #         X-Debug: "1"
+
+  # - name: mock-ping
+  #   enabled: false
+  #   match:
+  #     hosts:
+  #       - api2.cursor.sh
+  #     path_regex: "^/ping$"
+  #   actions:
+  #     respond:
+  #       status_code: 200
+  #       headers:
+  #         Content-Type: application/json
+  #       body: "{\"ok\":true}"
