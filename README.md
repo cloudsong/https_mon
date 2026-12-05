@@ -1,5 +1,14 @@
 # https-mon
 
+A Python HTTPS (MITM) proxy that runs on WSL2 Ubuntu and receives the
+HTTP(S) proxy traffic of Cursor IDE on Windows 11. It builds on mitmproxy
+and offers two modes: `scan` (transparent forwarding that only logs basic
+site info) and `proxy` (YAML-rule based inspection, request rewriting, and
+local mock responses), plus `cert init` to set up the MITM CA and print
+Windows import instructions. Chinese documentation follows below.
+
+---
+
 `https-mon` 是一个运行在 WSL2 Ubuntu 上的 Python HTTPS 代理，用来接收 Win11 中 Cursor IDE 配置的 HTTP(S) 代理流量。
 
 第一版能力：
@@ -43,7 +52,7 @@ https-mon run --mode proxy --config config/example.yaml
 
 ## 配置
 
-参考 [config/example.yaml](/home/s/work/https_mon/config/example.yaml)。
+参考 [config/example.yaml](config/example.yaml)。
 
 主要字段：
 
@@ -61,3 +70,7 @@ https-mon run --mode proxy --config config/example.yaml
 - 依赖 `mitmproxy` 处理 HTTPS MITM。
 - 第一版不支持响应改写后再放行。
 - 对证书 pinning 的客户端不保证可用。
+
+## License
+
+MIT — see [LICENSE](LICENSE).
